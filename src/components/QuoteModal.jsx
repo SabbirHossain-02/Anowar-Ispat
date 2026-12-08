@@ -27,6 +27,24 @@ const DEFAULTS = {
     failed: 'Submission failed. Please try again.',
 };
 
+// বাংলাদেশের ৮ বিভাগ ও তাদের জেলা। আগে একটিই ড্রপডাউন ছিল যেখানে বিভাগ
+// দেখানো হতো অথচ লেবেলে ছিল "SELECT DIVISION" আর placeholder-এ "Select District"
+// — এই গরমিলই ক্লায়েন্ট রিভিউতে (Phase 2) ধরা পড়ে। এখন বিভাগ ও জেলা আলাদা:
+// বিভাগ বাছলে সেই বিভাগের জেলাগুলো আসে (cascading)। জেলা থেকেই বিভাগ জানা
+// যায় বলে DB-র বিদ্যমান `district` কলামেই নির্দিষ্ট জেলাটি জমা হয় — ব্যাকএন্ড
+// বদলানোর দরকার নেই।
+const DISTRICTS = {
+    Dhaka: ['Dhaka', 'Faridpur', 'Gazipur', 'Gopalganj', 'Kishoreganj', 'Madaripur', 'Manikganj', 'Munshiganj', 'Narayanganj', 'Narsingdi', 'Rajbari', 'Shariatpur', 'Tangail'],
+    Chattogram: ['Bandarban', 'Brahmanbaria', 'Chandpur', 'Chattogram', "Cox's Bazar", 'Cumilla', 'Feni', 'Khagrachhari', 'Lakshmipur', 'Noakhali', 'Rangamati'],
+    Rajshahi: ['Bogura', 'Chapainawabganj', 'Joypurhat', 'Naogaon', 'Natore', 'Pabna', 'Rajshahi', 'Sirajganj'],
+    Khulna: ['Bagerhat', 'Chuadanga', 'Jashore', 'Jhenaidah', 'Khulna', 'Kushtia', 'Magura', 'Meherpur', 'Narail', 'Satkhira'],
+    Barishal: ['Barguna', 'Barishal', 'Bhola', 'Jhalokati', 'Patuakhali', 'Pirojpur'],
+    Sylhet: ['Habiganj', 'Moulvibazar', 'Sunamganj', 'Sylhet'],
+    Rangpur: ['Dinajpur', 'Gaibandha', 'Kurigram', 'Lalmonirhat', 'Nilphamari', 'Panchagarh', 'Rangpur', 'Thakurgaon'],
+    Mymensingh: ['Jamalpur', 'Mymensingh', 'Netrokona', 'Sherpur'],
+};
+const DIVISIONS = Object.keys(DISTRICTS);
+
 const QuoteModal = ({ isOpen, onClose, preset }) => {
     const modalRef = useRef(null);
     const contentRef = useRef(null);
@@ -39,14 +57,16 @@ const QuoteModal = ({ isOpen, onClose, preset }) => {
     const [selectedProduct, setSelectedProduct] = useState("Anwars 500CWR");
     const [sizeMM, setSizeMM] = useState("");
     const [quantityTon, setQuantityTon] = useState("");
-    const [quantityPcs, setQuantityPcs] = useState("");
-    const [additionalProducts, setAdditionalProducts] = useState("");
+    // ক্লায়েন্ট রিভিউ (Phase 2): QUANTITY (PCS) আর ADDITIONAL PRODUCTS বক্স বাদ।
+    // তবে ব্যাকএন্ড ও অ্যাডমিন প্যানেল এই দুটি কী এখনও আশা করে, তাই payload-এ
+    // খালি মান পাঠানো হয় — API-র গঠন অপরিবর্তিত থাকে, কিছু ভাঙে না।
     const [businessName, setBusinessName] = useState("");
     const [fullName, setFullName] = useState("");
     const [email, setEmail] = useState("");
     const [mobile, setMobile] = useState("");
     const [address, setAddress] = useState("");
     const [policeStation, setPoliceStation] = useState("");
+    const [division, setDivision] = useState("");
     const [district, setDistrict] = useState("");
     const [message, setMessage] = useState("");
     const [submitting, setSubmitting] = useState(false);
@@ -91,10 +111,10 @@ const QuoteModal = ({ isOpen, onClose, preset }) => {
 
     const resetForm = () => {
         setSelectedProduct("Anwars 500CWR");
-        setSizeMM(""); setQuantityTon(""); setQuantityPcs("");
-        setAdditionalProducts(""); setBusinessName(""); setFullName("");
+        setSizeMM(""); setQuantityTon("");
+        setBusinessName(""); setFullName("");
         setEmail(""); setMobile(""); setAddress("");
-        setPoliceStation(""); setDistrict(""); setMessage("");
+        setPoliceStation(""); setDivision(""); setDistrict(""); setMessage("");
     };
 
     const handleSubmit = async (e) => {
@@ -114,12 +134,16 @@ const QuoteModal = ({ isOpen, onClose, preset }) => {
                     product_name: selectedProduct,
                     size_mm: sizeMM,
                     quantity_ton: quantityTon || null,
-                    quantity_pcs: quantityPcs || null,
-                    additional_products: additionalProducts,
+                    // Phase 2-এ UI থেকে বাদ; গঠন ঠিক রাখতে খালি মান পাঠানো হয়
+                    quantity_pcs: null,
+                    additional_products: '',
                     business_name: businessName,
                     full_name: fullName,
                     email, mobile, address,
                     police_station: policeStation,
+                    // division কলাম DB-তে নেই, ব্যাকএন্ড অজানা ফিল্ড উপেক্ষা করে —
+                    // পাঠানো নিরাপদ, ভবিষ্যতে কলাম যোগ হলে এমনিতেই জমা হবে
+                    division: division || null,
                     district, message,
                 }),
             });
@@ -194,19 +218,9 @@ const QuoteModal = ({ isOpen, onClose, preset }) => {
                                     {[8,10,12,16,20,22,25,28,32,40,50].map(s => <option key={s} value={s}>{s}mm</option>)}
                                 </select>
                             </div>
-                            <div className="form-row">
-                                <div className="input-group" style={{ flex: 1 }} ref={el => addToRefs(el, textStaggerRef)}>
-                                    <label>{lb(2)}</label>
-                                    <input type="number" placeholder="Enter Ton" value={quantityTon} onChange={e => setQuantityTon(e.target.value)} />
-                                </div>
-                                <div className="input-group" style={{ flex: 1 }} ref={el => addToRefs(el, textStaggerRef)}>
-                                    <label>{lb(3)}</label>
-                                    <input type="number" placeholder="Enter Pcs" value={quantityPcs} onChange={e => setQuantityPcs(e.target.value)} />
-                                </div>
-                            </div>
                             <div className="input-group" ref={el => addToRefs(el, textStaggerRef)}>
-                                <label>{lb(4)}</label>
-                                <textarea rows="3" placeholder="Product name, size, quantity" value={additionalProducts} onChange={e => setAdditionalProducts(e.target.value)}></textarea>
+                                <label>{lb(2)}</label>
+                                <input type="number" placeholder="Enter Ton" value={quantityTon} onChange={e => setQuantityTon(e.target.value)} />
                             </div>
                         </div>
                     </div>
@@ -247,13 +261,23 @@ const QuoteModal = ({ isOpen, onClose, preset }) => {
                                     <input type="text" placeholder="Enter police station" value={policeStation} onChange={e => setPoliceStation(e.target.value)} />
                                 </div>
                                 <div className="input-group" style={{ flex: 1 }} ref={el => addToRefs(el, textStaggerRef)}>
-                                    <label>{lb(11)}</label>
-                                    <select value={district} onChange={e => setDistrict(e.target.value)}
+                                    {/* লেবেল হার্ডকোড — অ্যাডমিন কনটেন্টের ভুল ওভাররাইড থেকে বাঁচাতে */}
+                                    <label>SELECT DIVISION</label>
+                                    <select value={division} onChange={e => { setDivision(e.target.value); setDistrict(""); }}
                                         style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.1)', color: 'var(--subtext)', padding: '0.8rem', fontFamily: 'var(--font-main)', fontSize: '0.9rem' }}>
-                                        <option value="">Select District</option>
-                                        {["Dhaka","Chattogram","Sylhet","Rajshahi","Khulna","Barishal","Rangpur","Mymensingh"].map(d => <option key={d} value={d}>{d}</option>)}
+                                        <option value="">Select Division</option>
+                                        {DIVISIONS.map(d => <option key={d} value={d}>{d}</option>)}
                                     </select>
                                 </div>
+                            </div>
+                            <div className="input-group" ref={el => addToRefs(el, textStaggerRef)}>
+                                {/* বিভাগ বাছার পর সেই বিভাগের জেলা দেখায় (cascading) */}
+                                <label>SELECT DISTRICT</label>
+                                <select value={district} onChange={e => setDistrict(e.target.value)} disabled={!division}
+                                    style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.1)', color: 'var(--subtext)', padding: '0.8rem', fontFamily: 'var(--font-main)', fontSize: '0.9rem', opacity: division ? 1 : 0.6, cursor: division ? 'pointer' : 'not-allowed' }}>
+                                    <option value="">{division ? 'Select District' : 'Select Division first'}</option>
+                                    {(DISTRICTS[division] || []).map(d => <option key={d} value={d}>{d}</option>)}
+                                </select>
                             </div>
                             <div className="input-group" ref={el => addToRefs(el, textStaggerRef)}>
                                 <label>{lb(12)}</label>
