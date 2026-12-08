@@ -740,7 +740,7 @@ async function loadProducts() {
         <td style="color:var(--subtext);max-width:300px;font-size:0.8rem">${p.description || '—'}</td>
         <td>
           <div style="display:flex;gap:0.5rem">
-            <button class="btn-ghost" onclick="editProduct(${p.id},'${encodeURIComponent(p.title)}','${encodeURIComponent(p.description||'')}','${p.image_url||''}')">EDIT</button>
+            <button class="btn-ghost" onclick="editProduct(${p.id},'${encodeURIComponent(p.title).replace(/'/g,'%27')}','${encodeURIComponent(p.description||'').replace(/'/g,'%27')}','${p.image_url||''}')">EDIT</button>
             <button class="btn-danger" onclick="deleteProduct(${p.id})">DELETE</button>
           </div>
         </td>
