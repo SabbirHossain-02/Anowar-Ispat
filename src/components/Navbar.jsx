@@ -1,10 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Search, Menu, X, Sun, Moon, ChevronDown } from 'lucide-react';
-import { useContent } from '../lib/content';
 
-// মেনুর নামগুলো অ্যাডমিন প্যানেল থেকে বদলানো যায়। প্রতিটি ঘরের প্রথম
-// লাইন উপরের নাম, তার নিচের লাইনগুলো ড্রপ-ডাউন — ক্রম অনুযায়ী বসে।
-// ঠিকানাগুলো কোডেই থাকে, নইলে একটা বানান ভুলে পাতা হারিয়ে যেত।
+// মেনুর নাম ও লিংক — প্রতিটি ঘরের প্রথম লাইন উপরের নাম, নিচের লাইনগুলো
+// ড্রপ-ডাউন। ঠিকানা (page) কোডেই fixed; নামও এখন কোডেই স্থির।
+//
+// কেন স্থির: আগে নাম অ্যাডমিন থেকে অবস্থান (index) অনুযায়ী আসত, কিন্তু লিংক
+// কোডে fixed। অ্যাডমিনে একটা মাঝের আইটেম মুছলেই নাম-লিংক বেমিল হয়ে যেত।
+// Phase 2 ক্লায়েন্ট রিভিউতে ঠিক এটাই ধরা পড়ে — Products মেনুতে "Download
+// Catalog / Request Quote" দুবার দেখাত আর একটি ভুল করে Certifications পেজ
+// খুলত; Media মেনুতেও "Event Gallery" দুবার, একটি Press পেজে যেত। নাম
+// কোডে স্থির করায় নাম ও লিংক আর কখনো বেমিল হবে না।
 const NAV_DEFAULTS = {
     menu: {
         about: ['About Us', 'Vision, Mission & Values', 'Leadership Team', 'Heritage'],
@@ -25,13 +30,8 @@ const Navbar = ({ onOpenContact, onNavigate }) => {
     const [isLightMode, setIsLightMode] = useState(true);
     const [activeMobileDropdown, setActiveMobileDropdown] = useState(null);
 
-    const c = useContent('navbar', NAV_DEFAULTS);
-    // লাইনটা মুছে ফেললে বা কম লাইন থাকলে কোডের নামটাই ফিরে আসে
-    const L = (k, i) => {
-        const list = c.menu && c.menu[k];
-        const fallback = NAV_DEFAULTS.menu[k][i];
-        return (Array.isArray(list) && list[i]) || fallback;
-    };
+    // নাম সরাসরি কোড থেকেই — নাম ও লিংক সবসময় একসাথে মেলে
+    const L = (k, i) => NAV_DEFAULTS.menu[k][i];
 
     useEffect(() => {
         const savedTheme = localStorage.getItem('themeMode');
