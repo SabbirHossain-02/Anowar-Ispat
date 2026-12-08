@@ -16,7 +16,7 @@ const NAV_DEFAULTS = {
         products: ['Products', 'Our Product Range', 'Product Specifications', 'Certifications', 'Download Catalog / Request Quote'],
         sustainability: ['Sustainability', 'Environmental, Social, Governance', 'CSR Activities'],
         landmarks: ['Landmarks', 'Project Gallery'],
-        media: ['Media Center', 'News & Articles', 'Press Releases', 'Event Gallery'],
+        media: ['Media Center', 'News & Articles', 'Event Gallery'],
         careers: ['Careers', 'Open Positions', 'Employee Experience'],
         contact: ['Contact Us', 'Contact Form', 'Office Locations', 'Hotline / Email', 'Google Map'],
     },
@@ -109,8 +109,7 @@ const Navbar = ({ onOpenContact, onNavigate }) => {
             hash: '',
             dropdown: [
                 { name: L('media', 1), page: 'media/news', hash: '' },
-                { name: L('media', 2), page: 'media/press', hash: '' },
-                { name: L('media', 3), page: 'media/events', hash: '' }
+                { name: L('media', 2), page: 'media/events', hash: '' }
             ]
         },
         {
