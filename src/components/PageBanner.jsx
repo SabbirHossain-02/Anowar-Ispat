@@ -1,20 +1,16 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
 
 /**
  * ভেতরের পেজগুলোর হেডার ব্যানার।
  *
- * পেজ খোলার সাথে সাথে ব্যানারটা দুই পাশ থেকে খুলে ফুল স্ক্রিন হয়।
- * clip-path অ্যানিমেট করা হয়, width নয় — width বদলালে ব্রাউজারকে প্রতি
- * ফ্রেমে পুরো পেজের layout নতুন করে হিসাব করতে হয়, ফলে আটকে আটকে চলে।
+ * ব্যানারটা স্থির — পেজ খোলার সাথে সাথে ছবি জুম/খোলার কোনো অ্যানিমেশন নেই।
+ * আগে ছবিটি scale 1.22 → 1 এবং clip-path দিয়ে খুলত; ক্লায়েন্টের কাছে এটি
+ * "ছবি নিজে নিজে বদলাচ্ছে" মনে হতো, তাই অ্যানিমেশন সরিয়ে স্থির রাখা হয়েছে।
  *
  * crumbs: [{ label, to }] — শেষটির `to` না দিলে সেটি বর্তমান পেজ হিসেবে দেখায়
  */
 const PageBanner = ({ image, label, title, accent, crumbs = [] }) => {
-    const bannerRef = useRef(null);
-    const imgRef = useRef(null);
     const [isMobile, setIsMobile] = useState(false);
     // নেভবার fixed এবং তার উচ্চতা স্ক্রিন অনুযায়ী বদলায়, তাই মেপে নিই
     const [navH, setNavH] = useState(96);
@@ -30,34 +26,9 @@ const PageBanner = ({ image, label, title, accent, crumbs = [] }) => {
         return () => window.removeEventListener('resize', measure);
     }, []);
 
-    useGSAP(() => {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        if (reduced || !bannerRef.current) {
-            gsap.from('.pb-line', { y: 30, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out' });
-            return;
-        }
-
-        const tl = gsap.timeline({ delay: 1.2 });
-
-        tl.fromTo(
-            bannerRef.current,
-            { clipPath: 'inset(0% 8% 0% 8% round 24px)' },
-            { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.6, ease: 'power2.inOut' },
-            0
-        );
-
-        // ফ্রেম বাইরে খুলছে আর ছবি ভেতরে গুটিয়ে আসছে — একসাথে হলে
-        // গভীরতার অনুভূতি তৈরি হয়, নইলে ছবি পাশে সরে যাচ্ছে মনে হয়
-        tl.fromTo(imgRef.current, { scale: 1.22 }, { scale: 1, duration: 2, ease: 'power2.out' }, 0);
-
-        tl.from('.pb-line', { y: 38, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out' }, 0.55);
-    }, { scope: bannerRef });
-
     return (
         <>
             <section
-                ref={bannerRef}
                 style={{
                     minHeight: 'auto',
                     display: 'block',
@@ -67,20 +38,18 @@ const PageBanner = ({ image, label, title, accent, crumbs = [] }) => {
                     marginTop: `${navH}px`,
                     height: `max(420px, calc(100vh - ${navH}px - 104px))`,
                     overflow: 'hidden',
-                    willChange: 'clip-path',
                     padding: 0,
                     // ছবি লোড হওয়ার আগে বা না থাকলেও যেন ফাঁকা সাদা না দেখায়
                     background: 'linear-gradient(140deg, #1b2733 0%, #0d1319 60%, #1a0e11 100%)',
                 }}
             >
                 <img
-                    ref={imgRef}
                     src={image}
                     alt={typeof title === 'string' ? title : ''}
                     onError={(e) => { e.currentTarget.style.display = 'none'; }}
                     style={{
                         position: 'absolute', inset: 0, width: '100%', height: '100%',
-                        objectFit: 'cover', willChange: 'transform',
+                        objectFit: 'cover',
                     }}
                 />
 
