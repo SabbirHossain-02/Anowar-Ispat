@@ -167,14 +167,25 @@ section {
 
 .hero {
   align-items: flex-start;
-  padding-top: 120px;
+  /* Phase 2 ক্লায়েন্ট রিভিউ: হিরো সেকশন ফুল-স্ক্রিন (100vh) ছিল আর লেখা মাঝে
+     বসত, ফলে উপরে-নিচে অনেক ফাঁকা। এখন সেকশনটি কনটেন্ট অনুযায়ী লম্বা, উপরে-নিচে
+     সুষম প্যাডিং — টানটান ও ভারসাম্যপূর্ণ। (min-height override ঠিক নিচে) */
+  padding-top: 150px;
+  padding-bottom: 96px;
+}
+
+/* `.home section { min-height: 100vh }` এর চেয়ে বেশি specificity দরকার বলে
+   section.hero — হিরোকে আর ফুল-স্ক্রিনে বাঁধি না, কনটেন্ট অনুযায়ী উচ্চতা */
+.home section.hero {
+  min-height: 0;
 }
 
 .hero-content {
   max-width: 50vw;
   z-index: 10;
   position: relative;
-  margin: auto 0;
+  /* আগে auto 0 দিয়ে ১০০vh-এর মাঝে বসত; এখন সেকশন কনটেন্ট-ফিট, তাই centering বাদ */
+  margin: 0;
 }
 
 .hero-title {
