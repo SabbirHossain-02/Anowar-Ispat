@@ -61,17 +61,9 @@ const ContactLocationsPage = () => {
           <h1 className="cl-hero-title" style={{ fontSize:'clamp(30px,5vw,52px)', fontWeight:900, lineHeight:1.05, textTransform:'uppercase', letterSpacing:'-1px', marginBottom:'16px', opacity:0, fontFamily:'var(--font-heading)' }}>
             {c.hero.title} <span style={{ color:'var(--accent)' }}>{c.hero.accent}</span>
           </h1>
-          <p className="cl-hero-sub" style={{ fontSize:isMobile?'13px':'15px', color:'var(--subtext)', maxWidth:'480px', margin:'0 auto 24px', lineHeight:1.8 }}>
+          <p className="cl-hero-sub" style={{ fontSize:isMobile?'13px':'15px', color:'var(--subtext)', maxWidth:'480px', margin:'0 auto', lineHeight:1.8 }}>
             Visit us at our offices and facilities across Bangladesh.
           </p>
-          <div style={{ display:'flex', justifyContent:'center', gap:isMobile?'24px':'44px', flexWrap:'wrap' }}>
-            {[{n:'4',l:'Locations'},{n:'48+',l:'Years'},{n:'2000+',l:'Team Members'}].map((s,i) => (
-              <div key={i} style={{ textAlign:'center' }}>
-                <div style={{ fontSize:'30px', fontWeight:900, color:'var(--accent)' }}>{s.n}</div>
-                <div style={{ fontSize:'9px', color:'var(--subtext)', letterSpacing:'2px', textTransform:'uppercase', marginTop:'4px' }}>{s.l}</div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
