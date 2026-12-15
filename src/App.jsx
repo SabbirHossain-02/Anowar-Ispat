@@ -228,7 +228,7 @@ function App() {
             </main>
 
             <FloatingQuoteBtn />
-            <Footer onOpenContact={() => setIsContactOpen(true)} />
+            <Footer onOpenContact={() => setIsContactOpen(true)} onNavigate={handleNavigate} />
         </div>
     )
 }

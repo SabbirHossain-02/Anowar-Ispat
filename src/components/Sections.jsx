@@ -1398,8 +1398,24 @@ export const Blog = () => {
   );
 };
 
-export const Footer = ({ onOpenContact }) => {
+// Footer-এর Quick Links কোডে স্থির — নাম ও গন্তব্য (page) একসাথে বাঁধা, তাই
+// অ্যাডমিন থেকে বদলে বেমিল/ভাঙা হওয়ার সুযোগ নেই। আগে এগুলো #hash anchor ছিল
+// (#better-tomorrow, #career এর কোনো সেকশনই ছিল না, আর SPA/inner পেজে hash
+// কাজ করত না)। এখন প্রতিটি onNavigate দিয়ে আসল পেজ খোলে।
+const FOOTER_QUICK_LINKS = [
+  { label: 'About', page: 'about' },
+  { label: 'Product & Service', page: 'products' },
+  { label: 'Better Tomorrow', page: 'sustainability/esg' },
+  { label: 'Career', page: 'careers/positions' },
+  { label: 'Media & Events', page: 'media/news' },
+];
+
+export const Footer = ({ onOpenContact, onNavigate }) => {
   const home = useContent('home', HOME_DEFAULTS);
+  const goTo = (page) => {
+    if (onNavigate) onNavigate(page, '');
+    else window.location.href = '/' + page;
+  };
   return (
   <footer style={{ width: "100%", padding: "4rem 10% 2rem 10%", backgroundColor: "var(--primary)", borderTop: "1px solid rgba(255,255,255,0.05)", position: "relative", zIndex: 10 }}>
     <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "2rem", marginBottom: "4rem" }}>
@@ -1413,9 +1429,9 @@ export const Footer = ({ onOpenContact }) => {
       <div style={{ display: "flex", gap: "4rem", flexWrap: "wrap" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
           <h4 style={{ fontFamily: "var(--font-heading)", letterSpacing: "0.1em", marginBottom: "0.5rem" }}>{home.footer.quickTitle}</h4>
-          {home.footer.quick.map((line) => { const at = line.indexOf('|'); const label = at < 0 ? line.trim() : line.slice(0, at).trim(); const href = at < 0 ? '#' : line.slice(at + 1).trim(); return (
-            <a key={href} href={href} style={{ color: "var(--subtext)", textDecoration: "none", fontSize: "0.9rem", transition: "color 0.3s" }}>{label}</a>
-          ); })}
+          {FOOTER_QUICK_LINKS.map(({ label, page }) => (
+            <a key={page} href={'/' + page} onClick={(e) => { e.preventDefault(); goTo(page); }} style={{ color: "var(--subtext)", textDecoration: "none", fontSize: "0.9rem", transition: "color 0.3s" }}>{label}</a>
+          ))}
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
           <h4 style={{ fontFamily: "var(--font-heading)", letterSpacing: "0.1em", marginBottom: "0.5rem" }}>{home.footer.legalTitle}</h4>
