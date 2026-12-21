@@ -196,7 +196,11 @@ function App() {
                             <CoreStrengths />
                             <ProjectShowcase />
                             <MediaEvents />
-                            <Blog />
+                            {/* ক্লায়েন্ট রিভিউ (Update): "Insights & Innovations" (Blog) সেকশন
+                                ভিজিটরদের থেকে লুকানো — কম্পোনেন্ট ও admin-এর home কন্টেন্ট
+                                (PAGE TEXT → blog) অক্ষত আছে, পরে কন্টেন্ট যোগ করে আবার
+                                <Blog /> ফিরিয়ে আনলেই চালু হবে। */}
+                            {/* <Blog /> */}
                         </div>
                     } />
                     <Route path="/about" element={<Suspense fallback={null}><AboutUsPage /></Suspense>} />
