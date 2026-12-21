@@ -9,6 +9,7 @@ import {
 } from '../lib/news';
 import { useContent } from '../lib/content';
 import { onLive } from '../lib/live';
+import { setPageMeta } from '../lib/meta';
 
 // খবরের তালিকার পাতা যে লেখা দেখায়, ভেতরের পাতাও সেখান থেকেই পড়ে
 const DEFAULTS = {
@@ -74,6 +75,20 @@ const NewsArticlePage = () => {
     );
 
     const body = useMemo(() => paragraphs(article?.description), [article]);
+
+    // খবর লোড হলে এই পেজের নিজস্ব শিরোনাম ও শেয়ার/SEO মেটা বসাই — তাই
+    // শেয়ার বা সার্চে হোমপেজ নয়, খবরটির নিজস্ব লিংক/তথ্য আসে। পেজ ছাড়লে
+    // হোমপেজের মান ফিরে আসে। (WhatsApp/Facebook কার্ড পুরোপুরি ঠিক হতে
+    // সার্ভারে প্রতি-খবরে og বসানো লাগবে — lib/meta.js এর নোট দেখুন।)
+    useEffect(() => {
+        if (!article) return undefined;
+        return setPageMeta({
+            title: `${article.title} — Anwar Ispat`,
+            description: excerpt(article.description, 200),
+            image: article.image_url || undefined,
+            url: window.location.href,
+        });
+    }, [article]);
 
     useGSAP(() => {
         gsap.utils.toArray('.na-reveal').forEach((el) => {
