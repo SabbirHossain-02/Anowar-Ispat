@@ -17,11 +17,6 @@ const DEFAULTS = {
         tag: 'Visual Stories', title: 'Event', accent: 'Gallery',
         sub: 'Behind the scenes of Anwar Ispat corporate events, product launches, CSR programs and factory milestones.',
     },
-    stats: [
-        { n: '24+', l: 'Events' },
-        { n: '500+', l: 'Photos' },
-        { n: '2026', l: 'Latest' },
-    ],
     labels: {
         featured: 'Featured Event', all: 'All Events', latest: 'Latest', photos: 'Photos',
         viewAll: 'View All Photos →', view: 'View Gallery →',
@@ -81,14 +76,12 @@ const MediaEventsPage = () => {
   }, []);
 
   const events = Array.isArray(c.events) ? c.events : [];
-  const stats = Array.isArray(c.stats) ? c.stats : [];
 
   // মাথার অংশ একবারই ফোটে
   useGSAP(() => {
     gsap.fromTo('.me-hero-tag', { opacity:0, y:20 }, { opacity:1, y:0, duration:0.8, delay:0.2, ease:'power3.out' });
     gsap.fromTo('.me-hero-title', { opacity:0, y:40 }, { opacity:1, y:0, duration:1, delay:0.3, ease:'power3.out' });
     gsap.fromTo('.me-hero-sub', { opacity:0, y:20 }, { opacity:1, y:0, duration:0.8, delay:0.5, ease:'power3.out' });
-    gsap.fromTo('.me-stats', { opacity:0, y:20 }, { opacity:1, y:0, duration:0.8, delay:0.7, ease:'power3.out' });
     gsap.fromTo('.me-cats', { opacity:0, y:20 }, { opacity:1, y:0, duration:0.8, delay:0.8, ease:'power3.out' });
   }, { scope:containerRef });
 
@@ -151,11 +144,9 @@ const MediaEventsPage = () => {
           <p className="me-hero-sub" style={{ fontSize:isMobile?'13px':'15px', color:'var(--subtext)', maxWidth:'480px', margin:'0 auto 24px', lineHeight:1.8, opacity:0 }}>
             {c.hero.sub}
           </p>
-          <div className="me-stats" style={{ display:'flex', justifyContent:'center', gap:isMobile?'28px':'48px', marginBottom:'24px', flexWrap:'wrap', opacity:0 }}>
-            {stats.map((s, i) => (
-            <div key={i} style={{ textAlign:'center' }}><div style={{ fontSize:'32px', fontWeight:900, color:'var(--accent)' }}>{s.n}</div><div style={{ fontSize:'10px', color:'var(--subtext)', letterSpacing:'2px', textTransform:'uppercase', marginTop:'3px' }}>{s.l}</div></div>
-            ))}
-          </div>
+          {/* "24+ / 500+ / 2026" সংখ্যা বক্সগুলো ক্লায়েন্টের অনুরোধে সরানো
+              হয়েছে (Update Review স্লাইড ১৪)। অ্যাডমিন থেকে এলেও যেন না
+              দেখায়, তাই রেন্ডারই বাদ। */}
           <div className="me-cats" style={{ display:'flex', gap:'8px', flexWrap:'wrap', justifyContent:'center', opacity:0 }}>
             {categories.map(cat => (
               <button key={cat} onClick={() => setActiveCategory(cat)}
