@@ -31,7 +31,7 @@ const DEFAULTS = {
     factDeadline: 'Apply by',
     eyebrow: 'CAREER OPPORTUNITIES',
     statement: 'A chance for you to use your skills for future advancement.',
-    lead: 'Anwar Ispat has been rolling steel in Bangladesh for over four decades. The mill runs on the people in it — engineers on the floor, inspectors at the spectrometer, and the teams behind them.',
+    lead: "For over four decades, Anwar Ispat has been one of Bangladesh's leading steel producers. Our strength lies in our people — the engineers, quality inspectors, and support teams who drive excellence at every stage of production.",
     email: 'careers@anwarispat.com',
     vacancyLabel: 'CURRENT VACANCIES',
     openLabel: 'OPEN APPLICATIONS',
@@ -56,6 +56,13 @@ const DEFAULTS = {
     ],
     next: 'What it is like to work here',
 };
+
+// Update Review স্লাইড ১১: lead লাইনটি পেশাদার করা হয়েছে। অ্যাডমিন DB-তে
+// এখনো পুরোনো (অগোছালো) লেখাটি রয়ে গেছে, যা useContent দিয়ে DEFAULTS কে
+// চাপা দেয়। তাই nav/label এর মতো করে এখানে হার্ডকোড — লাইভে সবসময় এই
+// পরিশীলিত সংস্করণই দেখাবে। (DB আপডেট করা গেলে c.lead এ ফেরানো যাবে।)
+const CAREERS_LEAD =
+    "For over four decades, Anwar Ispat has been one of Bangladesh's leading steel producers. Our strength lies in our people — the engineers, quality inspectors, and support teams who drive excellence at every stage of production.";
 
 const CareersPositionsPage = () => {
     const rootRef = useRef(null);
@@ -126,7 +133,7 @@ const CareersPositionsPage = () => {
                         <p className="cr-statement">{c.statement}</p>
                     </div>
 
-                    <p className="cr-reveal cr-open-text">{c.lead}</p>
+                    <p className="cr-reveal cr-open-text">{CAREERS_LEAD}</p>
                 </div>
             </section>
 
