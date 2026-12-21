@@ -95,10 +95,14 @@ const ContactLocationsPage = () => {
                       {loc.phone}
                     </a>
                     )}
+                    {/* সময় থাকলে তবেই ঘড়ি আইকন — নইলে (Gazipur Factory, hours খালি)
+                        শুধু খালি আইকন থেকে যেত। Update Review স্লাইড ১৮। */}
+                    {loc.hours && (
                     <span style={{ fontSize:'12px', color:'var(--subtext)', opacity:0.6, display:'flex', alignItems:'center', gap:'5px' }}>
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                       {loc.hours}
                     </span>
+                    )}
                   </div>
                 </div>
                 <div style={{ fontSize:'18px', color: active===i ? tone(i) : 'var(--subtext)', opacity: active===i ? 1 : 0.3, transition:'all 0.2s', flexShrink:0 }}>{active===i ? '▼' : '▶'}</div>
