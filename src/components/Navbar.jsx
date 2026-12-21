@@ -13,7 +13,7 @@ import { Search, Menu, X, Sun, Moon, ChevronDown } from 'lucide-react';
 const NAV_DEFAULTS = {
     menu: {
         about: ['About Us', 'Vision, Mission & Values', 'Leadership Team', 'Heritage'],
-        products: ['Products', 'Our Product Range', 'Product Specifications', 'Certifications', 'Download Catalog / Request Quote'],
+        products: ['Products', 'Our Product Range', 'Product Specifications', 'Certifications', 'Request Quote'],
         sustainability: ['Sustainability', 'Environmental, Social, Governance', 'CSR Activities'],
         landmarks: ['Landmarks', 'Project Gallery'],
         media: ['Media Center', 'News & Articles', 'Event Gallery'],
