@@ -3815,6 +3815,16 @@ body.light-mode .floating-quote-btn:hover {
   }
 }
 
+/* ভ্যাকান্সি নেই — বোতামের চেহারা থাক, কিন্তু এটি ক্লিকযোগ্য নয়
+   (কোনো mail লিংক নয়), তাই hover/pointer বাদ। */
+.cr-cta--static {
+  cursor: default;
+}
+.cr-cta--static:hover {
+  transform: none;
+  box-shadow: none;
+}
+
 /* ---------- আবেদনের ধাপ ---------- */
 .cr-steps {
   list-style: none;

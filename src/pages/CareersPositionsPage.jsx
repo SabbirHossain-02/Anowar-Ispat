@@ -64,6 +64,15 @@ const DEFAULTS = {
 const CAREERS_LEAD =
     "For over four decades, Anwar Ispat has been one of Bangladesh's leading steel producers. Our strength lies in our people — the engineers, quality inspectors, and support teams who drive excellence at every stage of production.";
 
+// আসল আবেদন-ইমেইল। অ্যাডমিন DB-তে email ফিল্ডটি "No Vacancy At This Moment"
+// লেখায় বদলে ফেলা হয়েছিল (empty-state বোতামের লেবেল হিসেবে), যার ফলে
+// apply/CTA গুলো mailto:No Vacancy... — ভাঙা লিংক হয়ে যেত। তাই এখানে
+// হার্ডকোড, যেন mailto সবসময় সঠিক ঠিকানায় যায়।
+const CAREERS_EMAIL = 'careers@anwarispat.com';
+// ভ্যাকান্সি না থাকলে দেখানো স্থির লেবেল (Update Review স্লাইড ১২) — এটি কোনো
+// mail লিংক নয়, তাই আইকন/mailto ছাড়া।
+const CAREERS_EMPTY_CTA = 'No Vacancy At This Moment';
+
 const CareersPositionsPage = () => {
     const rootRef = useRef(null);
     const navigate = useNavigate();
@@ -72,7 +81,7 @@ const CareersPositionsPage = () => {
     const [loading, setLoading] = useState(true);
     const c = useContent('careers-positions', DEFAULTS);
     const STEPS = Array.isArray(c.steps) ? c.steps : [];
-    const APPLY_TO = c.email;
+    const APPLY_TO = CAREERS_EMAIL;
 
     // শূন্যপদ আসে অ্যাডমিন প্যানেল থেকে। কিছু না থাকলে পাতাটি খালি
     // দেখায় না — খোলা আবেদনের আহ্বানই থেকে যায়।
@@ -211,10 +220,17 @@ const CareersPositionsPage = () => {
                             {loading ? c.loading : c.openText}
                         </p>
 
-                        <a className="cr-cta" href={`mailto:${APPLY_TO}`}>
-                            <Mail size={16} strokeWidth={2} />
-                            {APPLY_TO}
-                        </a>
+                        {/* ভ্যাকান্সি থাকলে আসল ইমেইলে mailto (Mail আইকনসহ)। নেই বলে
+                            "No Vacancy" দেখানোর সময় এটি কোনো mail লিংক নয় — তাই আইকন
+                            ও mailto বাদ, শুধু স্থির লেবেল (Update Review স্লাইড ১২)। */}
+                        {jobs.length > 0 ? (
+                            <a className="cr-cta" href={`mailto:${APPLY_TO}`}>
+                                <Mail size={16} strokeWidth={2} />
+                                {APPLY_TO}
+                            </a>
+                        ) : (
+                            <span className="cr-cta cr-cta--static">{CAREERS_EMPTY_CTA}</span>
+                        )}
                     </div>
 
                     <ol className="cr-reveal cr-steps">
