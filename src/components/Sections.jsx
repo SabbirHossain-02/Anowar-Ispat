@@ -1259,7 +1259,10 @@ export const MediaEvents = () => {
           <p style={{ color: "var(--subtext)", fontSize: "1.1rem", lineHeight: "1.6", marginBottom: "2rem" }}>
             {home.media.intro}
           </p>
-          <a href="#all-events" className="magnetic-btn" style={{ fontSize: "0.85rem", padding: "1rem 2rem", marginTop: 0, background: "transparent", border: "1px solid var(--accent)", color: "var(--accent)" }}>
+          {/* আগে href="#all-events" ছিল — ওই আইডির কোনো সেকশন নেই, তাই ক্লিকে কিছু
+              হতো না। এখন News/Media তালিকা পেজে নিয়ে যায় (broadcast কার্ডগুলোও
+              /media/news/:slug এ যায়)। */}
+          <a href="/media/news" onClick={(e) => { e.preventDefault(); navigate('/media/news'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="magnetic-btn" style={{ fontSize: "0.85rem", padding: "1rem 2rem", marginTop: 0, background: "transparent", border: "1px solid var(--accent)", color: "var(--accent)" }}>
             {home.media.cta}
           </a>
         </div>
