@@ -87,10 +87,14 @@ const ContactLocationsPage = () => {
                   </div>
                   <p style={{ fontSize:'12px', color:'var(--subtext)', lineHeight:1.7, marginBottom:'12px' }}>{loc.address}</p>
                   <div style={{ display:'flex', gap:'18px', flexWrap:'wrap' }}>
+                    {/* ফোন নম্বর থাকলে তবেই কল বোতাম — নইলে (যেমন Gazipur Factory,
+                        phone খালি) খালি "tel:" লিংক দেখাত। Update Review স্লাইড ১৮। */}
+                    {loc.phone && (
                     <a href={'tel:' + loc.phone} style={{ fontSize:'12px', color:tone(i), fontWeight:600, textDecoration:'none', display:'flex', alignItems:'center', gap:'5px' }}>
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.25h3a2 2 0 0 1 2 1.72c.127.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.86a16 16 0 0 0 6 6l1.27-.97a2 2 0 0 1 2.11-.45c.91.34 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                       {loc.phone}
                     </a>
+                    )}
                     <span style={{ fontSize:'12px', color:'var(--subtext)', opacity:0.6, display:'flex', alignItems:'center', gap:'5px' }}>
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                       {loc.hours}
