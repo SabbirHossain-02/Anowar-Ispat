@@ -73,7 +73,6 @@ const HOME_DEFAULTS = {
     ps: {
         title: 'PRODUCT & SERVICE',
         intro: "Forged in extreme intensity. We provide exceptional structural solutions designed to act as the unyielding backbone of tomorrow's infrastructure.",
-        learnBtn: 'Learn More',
         cardQuoteBtn: 'Get Quote',
         quoteBtn: 'REQUEST A QUOTE',
         specLabel: 'KEY SPECIFICATIONS',
@@ -327,16 +326,10 @@ export const ProductService = () => {
                     <h3 className="carousel-title">{product.title}</h3>
                     <p className="carousel-desc">{product.desc}</p>
 
+                    {/* "Learn More" বোতাম ক্লায়েন্টের অনুরোধে সরানো হয়েছে (Update
+                        Review স্লাইড ১৭)। সক্রিয় কার্ডে ক্লিক করলেই বিস্তারিত খোলে।
+                        Get Quote থাকছে। */}
                     <div className="carousel-actions">
-                      <button
-                        className="btn-learn-more"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setSelectedProduct(product);
-                        }}
-                      >
-                        {home.ps.learnBtn}
-                      </button>
                       <button
                         className="btn-get-quote"
                         onClick={(e) => {

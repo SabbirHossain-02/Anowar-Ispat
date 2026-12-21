@@ -10,7 +10,6 @@ const DEFAULTS = {
     accent: 'ENDURANCE',
     intro: "Forged in extreme intensity. We provide exceptional structural solutions designed to act as the unyielding backbone of tomorrow's infrastructure. Explore our full range of premium grade TMT rebars and steel products.",
     empty: 'No products available yet.',
-    learnBtn: 'Learn More',
     cardQuoteBtn: 'Get Quote',
     specLabel: 'KEY SPECIFICATIONS',
     specs: [
@@ -116,10 +115,9 @@ const ProductsPage = () => {
             <p style={{ color: "var(--subtext)", fontSize: "0.95rem", lineHeight: "1.6", marginBottom: "2rem" }}>
               {product.desc}
             </p>
+            {/* "Learn More" বোতাম ক্লায়েন্টের অনুরোধে সরানো হয়েছে (Update Review
+                স্লাইড ১৭)। বিস্তারিত এখনো কার্ডে ক্লিক করলেই খোলে। Get Quote থাকছে। */}
             <div className="carousel-actions" style={{ marginTop: 'auto', width: '100%' }}>
-              <button className="btn-learn-more" onClick={(e) => { e.stopPropagation(); setSelectedProduct(product); }}>
-                {c.learnBtn}
-              </button>
               <button className="btn-get-quote" onClick={(e) => { e.stopPropagation(); window.dispatchEvent(new CustomEvent('open-quote')); }}>
                 {c.cardQuoteBtn}
               </button>
