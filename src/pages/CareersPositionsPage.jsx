@@ -32,23 +32,13 @@ const DEFAULTS = {
     eyebrow: 'CAREER OPPORTUNITIES',
     statement: 'A chance for you to use your skills for future advancement.',
     lead: 'Anwar Ispat has been rolling steel in Bangladesh for over four decades. The mill runs on the people in it — engineers on the floor, inspectors at the spectrometer, and the teams behind them.',
-    discEyebrow: 'WHERE WE RECRUIT',
-    disciplines: [
-        'Engineering',
-        'Production',
-        'Quality control',
-        'Operations',
-        'Sales',
-        'Finance',
-        'Human resources',
-    ],
     email: 'careers@anwarispat.com',
     vacancyLabel: 'CURRENT VACANCIES',
     openLabel: 'OPEN APPLICATIONS',
     openTitleWith: 'Nothing above a fit? Write to us anyway',
     emptyLabel: 'CURRENT VACANCIES',
     openTitleNone: 'Specific openings are posted here as they arise',
-    openText: 'We accept open applications year-round. If your experience fits one of the areas above, send it to us and it will be held against upcoming requirements.',
+    openText: 'We accept open applications year-round. If your experience fits the work we do, send it to us and it will be held against upcoming requirements.',
     loading: 'Checking for current vacancies…',
     steps: [
         {
@@ -74,7 +64,6 @@ const CareersPositionsPage = () => {
     const [jobs, setJobs] = useState([]);
     const [loading, setLoading] = useState(true);
     const c = useContent('careers-positions', DEFAULTS);
-    const DISCIPLINES = Array.isArray(c.disciplines) ? c.disciplines : [];
     const STEPS = Array.isArray(c.steps) ? c.steps : [];
     const APPLY_TO = c.email;
 
@@ -141,31 +130,9 @@ const CareersPositionsPage = () => {
                 </div>
             </section>
 
-            {/* ---------------------------------------------------------- */}
-            {/* DISCIPLINES */}
-            {/* ---------------------------------------------------------- */}
-            <section style={{
-                minHeight: 'auto', display: 'block',
-                paddingTop: SECTION_PAD, paddingBottom: SECTION_PAD,
-                paddingLeft: 0, paddingRight: 0,
-                background: 'var(--glass)',
-            }}>
-                <div style={CONTAINER}>
-                    <span className="cr-reveal cr-eyebrow">{c.discEyebrow}</span>
-
-                    {/* বাক্স বা কার্ড নয় — নামগুলোই বড় হরফে, একটানা */}
-                    <p className="cr-reveal cr-disciplines">
-                        {DISCIPLINES.map((d, i) => (
-                            <span key={i}>
-                                {d}
-                                {i < DISCIPLINES.length - 1 && (
-                                    <span className="cr-sep" aria-hidden="true">·</span>
-                                )}
-                            </span>
-                        ))}
-                    </p>
-                </div>
-            </section>
+            {/* "WHERE WE RECRUIT" (disciplines) সেকশনটি ক্লায়েন্টের অনুরোধে
+                সরানো হয়েছে (Update Review স্লাইড ১০)। অ্যাডমিন থেকে এলেও যেন
+                না দেখায়, তাই রেন্ডারই বাদ। */}
 
             {/* ---------------------------------------------------------- */}
             {/* CURRENT VACANCIES + HOW TO APPLY */}
