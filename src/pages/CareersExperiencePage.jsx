@@ -22,19 +22,11 @@ const DEFAULTS = {
         { n: '95%', l: 'Retention Rate' },
         { n: '5', l: 'Locations' },
     ],
-    labels: { values: 'Our Values', perks: 'Benefits & Perks', stories: 'Employee Stories', photo: 'Employee Photo' },
+    labels: { values: 'Our Values', stories: 'Employee Stories', photo: 'Employee Photo' },
     values: [
   {title:'Integrity', text:'Highest ethical standards in every interaction and decision we make.' },
   {title:'Teamwork', text:'Collaboration and mutual respect drive our collective success every day.' },
   {title:'Excellence', text:'The highest quality in every product, process, and service we deliver.' },
-],
-    perks: [
-  {title:'Competitive Salary', text:'Market-leading pay with annual performance bonuses.' },
-  {title:'Healthcare Coverage', text:'Medical insurance for employees and their families.' },
-  {title:'Career Growth', text:'Structured training and clear promotion pathways.' },
-  {title:'Transport Facility', text:'Company-provided transport for all staff.' },
-  {title:'Provident Fund', text:'Employer-matched fund and gratuity benefits.' },
-  {title:'Generous Leave', text:'Annual, medical, and festival leave entitlements.' },
 ],
     stories: [
   { name:'Md. Rafiqul Islam', role:'Senior Engineer', years:'8 Years',img:'/images/employee-rafiqul.jpg', quote:'Anwar Ispat gave me the platform to grow from a junior engineer to leading a team of 20. The mentorship and culture here is truly unmatched.' },
@@ -56,7 +48,6 @@ const CareersExperiencePage = () => {
   }, []);
 
   const values = Array.isArray(c.values) ? c.values : [];
-  const perks = Array.isArray(c.perks) ? c.perks : [];
   const stories = Array.isArray(c.stories) ? c.stories : [];
   const stats = Array.isArray(c.stats) ? c.stats : [];
 
@@ -77,13 +68,10 @@ const CareersExperiencePage = () => {
     gsap.utils.toArray('.ce-val').forEach((el, i) => {
       ScrollTrigger.create({ trigger:el, start:'top 90%', onEnter:() => gsap.to(el, { opacity:1, y:0, duration:0.6, delay:i*0.1, ease:'power3.out' }) });
     });
-    gsap.utils.toArray('.ce-perk').forEach((el, i) => {
-      ScrollTrigger.create({ trigger:el, start:'top 92%', onEnter:() => gsap.to(el, { opacity:1, x:0, duration:0.5, delay:(i%2)*0.08, ease:'power3.out' }) });
-    });
     gsap.utils.toArray('.ce-story').forEach((el, i) => {
       ScrollTrigger.create({ trigger:el, start:'top 88%', onEnter:() => gsap.to(el, { opacity:1, y:0, duration:0.7, delay:(i%2)*0.12, ease:'power3.out' }) });
     });
-  }, { scope:containerRef, dependencies:[values.length, perks.length, stories.length], revertOnUpdate:true });
+  }, { scope:containerRef, dependencies:[values.length, stories.length], revertOnUpdate:true });
 
   const secLabel = (text) => (
     <div className="ce-fade" data-delay="0" style={{ fontSize:'10px', letterSpacing:'3px', color:'var(--accent)', textTransform:'uppercase', marginBottom:'20px', display:'flex', alignItems:'center', gap:'12px', opacity:0, transform:'translateY(20px)' }}>
@@ -134,20 +122,9 @@ const CareersExperiencePage = () => {
           ))}
         </div>
 
-        {/* PERKS */}
-        {perks.length > 0 && secLabel(c.labels.perks)}
-        <div style={{ display:'grid', gridTemplateColumns:isMobile?'1fr':'1fr 1fr', gap:'10px', marginBottom:'44px' }}>
-          {perks.map((p, i) => (
-            <div key={i} className="ce-perk"
-              style={{ display:'flex', alignItems:'flex-start', gap:'14px', padding:'16px 18px', background:'var(--glass)', border:'1px solid var(--glass-border)', borderLeft:'3px solid ' + tone(i), borderRadius:'0 10px 10px 0', opacity:0, transform:'translateX(-20px)' }}>
-              <div style={{ width:'8px', height:'8px', borderRadius:'50%', background:tone(i), flexShrink:0, marginTop:'4px' }}/>
-              <div>
-                <div style={{ fontSize:'12px', fontWeight:700, textTransform:'uppercase', letterSpacing:'0.5px', color:tone(i), marginBottom:'5px' }}>{p.title}</div>
-                <p style={{ fontSize:'12px', color:'var(--subtext)', lineHeight:1.6 }}>{p.text}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+        {/* "Benefits & Perks" সেকশনটি ক্লায়েন্টের অনুরোধে সরানো হয়েছে
+            (Update Review স্লাইড ১৩)। অ্যাডমিন থেকে এলেও যেন না দেখায়,
+            তাই রেন্ডারই বাদ। */}
 
         {/* EMPLOYEE STORIES */}
         {stories.length > 0 && secLabel(c.labels.stories)}
