@@ -1283,9 +1283,13 @@ export const MediaEvents = () => {
               {loadingMedia ? home.media.loading : home.media.empty}
             </div>
           ) : (
+            // hover এ আগে animation কে "none" করা হতো — এতে স্ক্রল-করা মার্কি
+            // হঠাৎ শুরুর অবস্থানে লাফ দিত, ফলে কার্সারের নিচে অন্য কার্ড এসে
+            // পড়ত আর ক্লিকে ভুল খবর খুলত। তাই animation সবসময় রেখে কেবল
+            // animationPlayState দিয়ে pause করি — কার্ড যেখানে আছে সেখানেই জমে থাকে।
             <div
               className="broadcast-marquee"
-              style={{ width: "100%", display: "flex", flexDirection: "column", gap: "1rem", transformStyle: "preserve-3d", animation: (canScroll && !isHovered) ? "scrollUp 25s linear infinite" : "none", animationPlayState: isHovered ? "paused" : "running", transform: "rotateY(-15deg) rotateX(5deg)" }}
+              style={{ width: "100%", display: "flex", flexDirection: "column", gap: "1rem", transformStyle: "preserve-3d", animation: canScroll ? "scrollUp 25s linear infinite" : "none", animationPlayState: isHovered ? "paused" : "running", transform: "rotateY(-15deg) rotateX(5deg)" }}
             >
               {/* তিন কপি — scrollUp ঠিক এক কপি (-33.33%) সরায়, তাই লুপ নিরবচ্ছিন্ন হয়।
                   পোস্ট কম থাকলে কপি করা হয় না, নইলে একই খবর বারবার দেখা যেত। */}
