@@ -1255,8 +1255,11 @@ export const MediaEvents = () => {
           {/* আগে href="#all-events" ছিল — ওই আইডির কোনো সেকশন নেই, তাই ক্লিকে কিছু
               হতো না। এখন News/Media তালিকা পেজে নিয়ে যায় (broadcast কার্ডগুলোও
               /media/news/:slug এ যায়)। */}
+          {/* admin DB তে home.media.cta খালি ("") ছিল, ফলে লাল আউটলাইন বাটনে
+              কোনো টেক্সট আসছিল না — খালি পিল দেখাচ্ছিল। DB তে ভ্যালু থাকলে সেটাই,
+              নইলে এই fallback লেবেল দেখাই যাতে বাটন কখনো খালি না থাকে। */}
           <a href="/media/news" onClick={(e) => { e.preventDefault(); navigate('/media/news'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="magnetic-btn" style={{ fontSize: "0.85rem", padding: "1rem 2rem", marginTop: 0, background: "transparent", border: "1px solid var(--accent)", color: "var(--accent)" }}>
-            {home.media.cta}
+            {(home.media.cta && home.media.cta.trim()) || 'VIEW ALL'}
           </a>
         </div>
 
